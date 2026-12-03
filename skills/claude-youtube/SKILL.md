@@ -6,11 +6,12 @@ description: >
   strategy, content calendars, Shorts optimisation, analytics interpretation,
   monetisation planning, competitor research, cross-platform repurposing,
   upload metadata packages, and data-driven video idea generation.
-  Triggers on: "youtube", "channel", "video", "views", "subscribers",
-  "watch time", "shorts", "thumbnail", "CTR", "retention", "monetize",
-  "script", "hook", "upload", "youtube audit", "video ideas",
-  "content calendar", "competitor analysis", "repurpose video",
-  "youtube seo", "youtube strategy", "youtube analytics".
+  Use only when the user explicitly asks for YouTube publishing or channel
+  work: /youtube commands, a YouTube title, description, tags or hashtags
+  for an upload, YouTube SEO, a channel audit or strategy, YouTube analytics,
+  thumbnail briefs, or monetization. Do NOT use for editing, rendering or
+  assembling videos or Shorts (that is the ride-shorts skill), or when a
+  video or channel is only mentioned in passing.
 tools:
   - Read
   - Write
