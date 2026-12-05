@@ -8,6 +8,7 @@ Output: authenticated googleapiclient service object OR error dict
 Usage:
     python execution/utils/youtube_auth.py --check api_key
     python execution/utils/youtube_auth.py --check oauth
+    python execution/utils/youtube_auth.py --login
 """
 
 import argparse
@@ -68,8 +69,8 @@ def get_data_api_service(api_key=None):
         return None, {"error": f"Failed to build YouTube service: {e}"}
 
 
-def get_oauth_service(scopes=None):
-    """Build YouTube Analytics API service with OAuth 2.0."""
+def get_oauth_service(scopes=None, api=("youtubeAnalytics", "v2")):
+    """Build a YouTube API service (Analytics by default) with OAuth 2.0."""
     try:
         from google.auth.transport.requests import Request
         from google.oauth2.credentials import Credentials
@@ -119,17 +120,19 @@ def get_oauth_service(scopes=None):
             flow = InstalledAppFlow.from_client_secrets_file(
                 str(CLIENT_SECRETS_PATH), scopes
             )
-            creds = flow.run_local_server(port=0)
+            # Fixed port and no browser launch, so the login also works on a headless machine:
+            # open the printed URL on any computer with `ssh -L 8080:localhost:8080 <this machine>` running.
+            creds = flow.run_local_server(port=8080, open_browser=False)
             with open(TOKEN_PATH, "w") as f:
                 f.write(creds.to_json())
         except Exception as e:
             return None, {"error": f"OAuth flow failed: {e}"}
 
     try:
-        service = build("youtubeAnalytics", "v2", credentials=creds)
+        service = build(*api, credentials=creds)
         return service, None
     except Exception as e:
-        return None, {"error": f"Failed to build Analytics service: {e}"}
+        return None, {"error": f"Failed to build {api[0]} service: {e}"}
 
 
 def check_auth(auth_type):
@@ -158,7 +161,14 @@ def main():
     parser = argparse.ArgumentParser(description="YouTube API auth manager")
     parser.add_argument("--check", choices=["api_key", "oauth"],
                         help="Check auth status")
+    parser.add_argument("--login", action="store_true",
+                        help="Run the one-time OAuth login and save the token")
     args = parser.parse_args()
+
+    if args.login:
+        _, err = get_oauth_service()
+        print(json.dumps(err or {"status": "ok", "token_path": str(TOKEN_PATH)}, indent=2))
+        sys.exit(1 if err else 0)
 
     if args.check:
         result = check_auth(args.check)
