@@ -121,8 +121,8 @@ def get_oauth_service(scopes=None, api=("youtubeAnalytics", "v2")):
                 str(CLIENT_SECRETS_PATH), scopes
             )
             # Fixed port and no browser launch, so the login also works on a headless machine:
-            # open the printed URL on any computer with `ssh -L 8080:localhost:8080 <this machine>` running.
-            creds = flow.run_local_server(port=8080, open_browser=False)
+            # open the printed URL on any computer with `ssh -L 8765:localhost:8765 <this machine>` running.
+            creds = flow.run_local_server(port=8765, open_browser=False)
             with open(TOKEN_PATH, "w") as f:
                 f.write(creds.to_json())
         except Exception as e:
