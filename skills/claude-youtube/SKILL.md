@@ -207,6 +207,7 @@ If credentials are absent, fall back to asking the user to provide data manually
 | `execution/fetch_video_analytics.py` | Private analytics (own channel, OAuth) | ~5 units |
 | `execution/search_competitor_videos.py` | Search competitor videos (expensive) | 100 units/search |
 | `execution/fetch_transcript.py` | Video transcript extraction | 1-2 units |
+| `execution/upload_video.py` | Upload (public, private, scheduled) or change privacy, OAuth; only with the user's go-ahead for that video. Songs must be in the file | 1 upload unit / ~50 units |
 | `execution/utils/quota_tracker.py` | Tracks 10K unit/day quota | 0 units |
 | `execution/utils/youtube_auth.py` | API key + OAuth handler | 0 units |
 

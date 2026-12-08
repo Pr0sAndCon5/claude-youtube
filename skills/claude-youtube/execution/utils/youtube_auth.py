@@ -85,7 +85,8 @@ def get_oauth_service(scopes=None, api=("youtubeAnalytics", "v2")):
     if scopes is None:
         scopes = [
             "https://www.googleapis.com/auth/yt-analytics.readonly",
-            "https://www.googleapis.com/auth/youtube.readonly",
+            # Full YouTube scope: read, upload and edit (privacy, titles) on the logged-in channel.
+            "https://www.googleapis.com/auth/youtube",
         ]
 
     TMP_DIR.mkdir(parents=True, exist_ok=True)
